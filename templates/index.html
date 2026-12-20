@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure image steganography application for hiding and extracting files inside PNG images.">
+  <title>CRYPTPIX | Image Steganography</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◈</span> CRYPT<span>PIX</span></a>
+    <nav><a href="#features">Features</a><a href="#encode">Encode</a><a href="#decode">Decode</a></nav>
+    <span class="status"><i></i> SYSTEM READY</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> ADVANCED DIGITAL STEGANOGRAPHY</div>
+      <h1>Hide in <span>Plain Sight.</span></h1>
+      <p class="hero-copy">Securely embed images, audio, video, documents and text inside ordinary-looking images using encrypted steganography.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#encode">Start Encoding <b>↗</b></a>
+        <a class="btn btn-ghost" href="#decode">Extract Hidden File</a>
+      </div>
+      <div class="hero-tags"><span> AES-256-GCM ENCRYPTION</span><span> LSB PIXEL ENCODING</span><span> LOCAL PROCESSING</span></div>
+    </section>
+
+    <section class="feature-grid" id="features">
+      <article class="feature-card"><div class="feature-icon">⌁</div><h3>Multi-format payloads</h3><p>Hide TXT, PDF, DOCX, PNG, JPG, MP3, WAV, MP4 and other file types.</p></article>
+      <article class="feature-card"><div class="feature-icon">⬡</div><h3>Encrypted payload</h3><p>AES-256-GCM protects the hidden content with password-derived keys.</p></article>
+      <article class="feature-card"><div class="feature-icon">◉</div><h3>Pixel-level embedding</h3><p>LSB encoding stores payload bits in RGB pixel channels of a PNG cover.</p></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><div class="eyebrow">01 / ENCODE</div><h2>Conceal your data</h2></div><span class="section-note">HIDE FILE INSIDE IMAGE</span></div>
+      <div class="tool-panel" id="encode">
+        <form id="encodeForm">
+          <div class="upload-grid">
+            <label class="dropzone" for="coverInput">
+              <span class="upload-symbol">▧</span><strong>Cover image</strong><small>Choose PNG or BMP image</small>
+              <span class="file-name" id="coverName">No image selected</span>
+              <input id="coverInput" name="cover" type="file" accept=".png,.bmp,image/png,image/bmp" required>
+            </label>
+            <label class="dropzone" for="secretInput">
+              <span class="upload-symbol">⇧</span><strong>Secret file</strong><small>Any file type • subject to image capacity</small>
+              <span class="file-name" id="secretName">No file selected</span>
+              <input id="secretInput" name="secret" type="file" required>
+            </label>
+          </div>
+          <label class="field-label" for="encodePassword">Encryption password</label>
+          <input class="text-input" id="encodePassword" name="password" type="password" minlength="8" placeholder="At least 8 characters" required>
+          <button class="btn btn-primary full" type="submit">Encrypt & Embed File <span>→</span></button>
+          <div class="progress-wrap" id="encodeProgress"><div class="progress-bar"></div></div>
+          <p class="message" id="encodeMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><div class="eyebrow">02 / DECODE</div><h2>Reveal hidden data</h2></div><span class="section-note">EXTRACT ORIGINAL FILE</span></div>
+      <div class="tool-panel" id="decode">
+        <form id="decodeForm">
+          <label class="dropzone single" for="encodedInput">
+            <span class="upload-symbol">◈</span><strong>Encoded PNG image</strong><small>Select the image created by CRYPTPIX</small>
+            <span class="file-name" id="encodedName">No image selected</span>
+            <input id="encodedInput" name="encoded" type="file" accept=".png,image/png" required>
+          </label>
+          <label class="field-label" for="decodePassword">Decryption password</label>
+          <input class="text-input" id="decodePassword" name="password" type="password" placeholder="Enter the original password" required>
+          <button class="btn btn-secondary full" type="submit">Decrypt & Extract File <span>→</span></button>
+          <div class="progress-wrap" id="decodeProgress"><div class="progress-bar"></div></div>
+          <p class="message" id="decodeMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Security & capacity note</strong>
+      <p>Use a PNG/BMP cover image. JPEG compression can destroy hidden LSB data. The maximum payload is limited by the cover image's pixel count. Keep a backup of the original file and use a long, unique password.</p>
+    </section>
+  </main>
+
+  <footer><span>CRYPTPIX © 2026</span><span>PRIVATE FILES. HIDDEN IN PIXELS.</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
