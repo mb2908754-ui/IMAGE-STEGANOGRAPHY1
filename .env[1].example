@@ -1,0 +1,12 @@
+# Copy this file to .env and update values.
+FLASK_DEBUG=1
+PORT=5000
+MAX_UPLOAD_MB=100
+MAX_SECRET_MB=80
+
+# Optional MySQL activity log connection
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=steganography_db
+DB_USER=root
+DB_PASSWORD=your_mysql_password
